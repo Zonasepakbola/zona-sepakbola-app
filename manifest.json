@@ -1,18 +1,11 @@
 {
   "name": "Zona Sepak Bola",
   "short_name": "Zona Bola",
+  "description": "Berita Persib Bandung dan sepak bola Indonesia",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6fa",
-  "theme_color": "#102d55",
-  "description": "Berita Persib Bandung, Liga Indonesia, Liga Inggris, dan sepak bola dunia.",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#f2f6fb",
+  "theme_color": "#092d59",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

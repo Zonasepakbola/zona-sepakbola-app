@@ -1,150 +1,27 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102d55">
-<meta name="description" content="Berita Persib Bandung, Liga Indonesia, Liga Inggris, dan sepak bola dunia dari Zona Sepak Bola.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Zona Sepak Bola</title>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092d59"><meta name="description" content="Zona Sepak Bola — berita Persib Bandung, Liga Indonesia, jadwal, klasemen dan sepak bola dunia.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Zona Sepak Bola</title>
 <style>
-:root{--navy:#102d55;--blue:#1762a6;--pale:#edf4fb;--ink:#17263a;--muted:#68788c;--line:#e7edf4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{background:linear-gradient(135deg,#102d55,#1762a6);color:#fff;padding:17px 16px 18px}
-.wrap,main{max-width:920px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;font-size:21px;letter-spacing:.2px}.pill{font-size:10px;font-weight:900;letter-spacing:.8px;background:#fff;color:#174a7d;border-radius:20px;padding:5px 9px}
-header p{margin:4px 0 13px;color:#dceaff;font-size:12px}
-.search{width:100%;border:0;border-radius:12px;padding:12px 14px;font-size:14px;outline:none}
-nav{display:flex;gap:8px;overflow:auto;padding:11px 14px;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-nav button{border:0;border-radius:20px;padding:9px 14px;background:#eef3f8;color:#29435f;white-space:nowrap;font-weight:750}
-nav button.active{background:var(--navy);color:white}
-main{padding:16px}
-.hero{background:linear-gradient(125deg,#102d55,#2478b9);color:white;border-radius:17px;padding:22px;min-height:155px;display:flex;flex-direction:column;justify-content:end;box-shadow:0 8px 24px #102d5520}
-.kicker{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#d7eaff;font-weight:900}
-.hero h1{font-size:25px;line-height:1.13;margin:8px 0}.hero p{margin:0;color:#e3effb;font-size:13px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 10px}
-.toolbar h2{font-size:18px;margin:0}.small{font-size:11px;color:var(--muted)}
-.status{font-size:12px;color:#5f6f83;background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:11px;margin:13px 0}
-.status.ok{color:#17633c;background:#eefaf3;border-color:#ccebd8}.status.err{color:#8c3c2c;background:#fff3f0;border-color:#f1d2ca}
-.ad{margin:14px 0;background:#fff;border:1px dashed #bdc9d6;border-radius:12px;padding:13px;text-align:center;color:#7a8797;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e9eef4;box-shadow:0 3px 14px #17263a0a;cursor:pointer;min-width:0}
-.thumb{height:112px;background:linear-gradient(135deg,#153e70,#4592ca);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.cardbody{padding:11px}.cat{font-size:10px;color:#1762a6;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
-.card h3{font-size:13px;line-height:1.3;margin:5px 0 7px}.meta{font-size:10px;color:var(--muted)}
-.empty{background:#fff;padding:20px;border-radius:13px;color:var(--muted);text-align:center}
-.detail{background:#fff;border-radius:15px;padding:16px;border:1px solid var(--line)}
-.detail h1{font-size:23px;line-height:1.2;margin:9px 0}.detail .cover{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:8px 0}
-.detail .article-content{overflow-wrap:anywhere;line-height:1.75}.article-content img{max-width:100%;height:auto;border-radius:10px}.article-content iframe{max-width:100%}
-.back{border:0;background:#eaf1f8;color:#153e70;border-radius:10px;padding:9px 12px;font-weight:750}
-.article-content a{color:#1762a6}
-footer{padding:24px 16px;text-align:center;color:#748196;font-size:11px}
-button:focus-visible,article:focus-visible{outline:3px solid #f2b544;outline-offset:2px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.thumb{height:145px}.hero{min-height:205px}.hero h1{font-size:31px}.detail{padding:22px}.detail h1{font-size:29px}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
- <div class="top"><div class="brand">⚽ ZONA SEPAK BOLA</div><span class="pill">NEWS</span></div>
- <p>Persib Bandung • Liga Indonesia • Sepak Bola Dunia</p>
- <input class="search" id="search" placeholder="Cari berita sepak bola..." aria-label="Cari berita">
-</div></header>
-<nav id="tabs" aria-label="Kategori">
- <button class="active" data-cat="Semua">Beranda</button>
- <button data-cat="Persib">Persib</button>
- <button data-cat="Liga Indonesia">Liga Indonesia</button>
- <button data-cat="Liga Inggris">Liga Inggris</button>
- <button data-cat="Lainnya">Lainnya</button>
-</nav>
-<main id="app">
- <section class="hero"><span class="kicker">Portal Sepak Bola</span><h1>Kabar lapangan hijau, dalam satu tempat.</h1><p>Berita terbaru langsung dari blog Zona Sepak Bola.</p></section>
- <div id="status" class="status">Menghubungkan ke blog Zona Sepak Bola...</div>
- <div class="ad">RUANG IKLAN — Slot ini belum terhubung ke AdSense atau AdMob.</div>
- <div class="toolbar"><h2 id="listTitle">Berita terbaru</h2><span class="small" id="count"></span></div>
- <section class="grid" id="cards"></section>
-</main>
-<footer>Zona Sepak Bola • Sumber artikel: <a href="https://www.zonasepakbola.online/" target="_blank" rel="noopener">zonasepakbola.online</a><br>Hak cipta foto dan konten mengikuti pemilik masing-masing.</footer>
+:root{--navy:#092d59;--blue:#087bb7;--sky:#eaf4fc;--ink:#14243a;--muted:#64748b;--line:#e2eaf2;--gold:#ffc94a;--green:#087a4b}*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}.wrap,main{max-width:980px;margin:auto}header{background:linear-gradient(120deg,#061f42,#075f99 70%,#0b8db9);color:white;padding:17px 16px 19px}.brandrow{display:flex;align-items:center;gap:11px}.logo{width:47px;height:47px;flex:none}.brand{font-size:20px;font-weight:950;letter-spacing:.3px;line-height:1.1}.tagline{font-size:10px;letter-spacing:1.4px;color:#cce7fa;font-weight:800;margin-top:5px}.ver{margin-left:auto;background:#fff;color:#07578a;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:900}header p{margin:14px 0 11px;color:#d8edff;font-size:13px}.search{width:100%;border:0;border-radius:12px;padding:13px 14px;font-size:14px;outline:0}nav{display:flex;gap:7px;overflow:auto;padding:10px 12px;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);scrollbar-width:none}nav button{border:0;border-radius:22px;padding:10px 14px;background:#edf3f8;color:#29435f;white-space:nowrap;font-weight:800;font-size:13px}nav button.active{background:var(--navy);color:#fff}main{padding:15px}.hero{background:linear-gradient(120deg,#082b56,#087eb6);color:white;border-radius:18px;padding:22px;box-shadow:0 10px 25px #092d5920}.hero .eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:900;color:#ccecff}.hero h1{font-size:26px;line-height:1.12;margin:9px 0}.hero p{margin:0;color:#e0f1ff;font-size:13px}.status{font-size:12px;color:#53657a;background:white;border:1px solid var(--line);padding:11px 12px;border-radius:12px;margin:13px 0}.status.ok{color:#12613e;background:#effaf4;border-color:#ccebd9}.status.err{color:#8b3a2b;background:#fff3f0;border-color:#f1d1c8}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.sectionhead h2{font-size:19px;margin:0}.sub{font-size:11px;color:var(--muted)}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:14px 0;display:grid;grid-template-columns:1.1fr 1fr;min-height:130px}.feature img{width:100%;height:100%;min-height:130px;object-fit:cover}.feature .fbody{padding:13px;display:flex;flex-direction:column;justify-content:center}.cat{font-size:10px;color:#0876ac;font-weight:950;letter-spacing:.7px;text-transform:uppercase}.feature h3{font-size:16px;line-height:1.25;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:#fff;border:1px solid #e7edf4;border-radius:14px;overflow:hidden;cursor:pointer;min-width:0;box-shadow:0 3px 12px #132b4508}.thumb{height:112px;background:linear-gradient(135deg,#124574,#3998c9);display:flex;align-items:center;justify-content:center;color:white;font-size:32px}.thumb img{width:100%;height:100%;object-fit:cover}.cardbody{padding:10px}.card h3{font-size:13px;line-height:1.3;margin:5px 0 7px}.meta{font-size:10px;color:var(--muted)}.detail{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.detail h1{font-size:23px;line-height:1.2;margin:9px 0}.cover{width:100%;max-height:350px;object-fit:cover;border-radius:12px;margin:9px 0}.article-content{line-height:1.75;overflow-wrap:anywhere}.article-content img{max-width:100%;height:auto;border-radius:10px}.back,.action{border:0;border-radius:10px;padding:10px 13px;background:#e8f1f9;color:#174a75;font-weight:800}.action.primary{background:var(--navy);color:white}.action:disabled{opacity:.5}.empty,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.panel h3{margin:0 0 7px;font-size:16px}.panel p{margin:5px 0;color:var(--muted);font-size:13px}.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.matchrow:last-child{border:0}.matchteams{font-weight:800;font-size:13px}.matchdate{font-size:11px;color:var(--muted)}.ad{background:#fff;border:1px dashed #aebdce;border-radius:12px;padding:14px;text-align:center;color:#718096;font-size:11px;margin:14px 0}.ad small{display:block;margin-top:3px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#60748a;background:#f7fafd}.notice{background:#fff9e9;border:1px solid #f1dfaa;color:#72551b;border-radius:12px;padding:12px;font-size:12px;margin:12px 0}.tabsbottom{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:7px 5px env(safe-area-inset-bottom,7px);z-index:4}.tabsbottom button{border:0;background:transparent;color:#5d6e82;font-size:10px;font-weight:750;padding:5px 2px}.tabsbottom button span{display:block;font-size:18px}.tabsbottom button.active{color:#0877ad}footer{text-align:center;padding:22px 15px 28px;color:#748196;font-size:11px}@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.thumb{height:145px}.hero h1{font-size:32px}.feature h3{font-size:19px}}
+</style></head><body>
+<header><div class="wrap"><div class="brandrow"><img class="logo" src="icon.svg" alt="Logo Zona Sepak Bola"><div><div class="brand">ZONA SEPAK BOLA</div><div class="tagline">THE HOME OF FOOTBALL NEWS</div></div><span class="ver">VERSI 2.0</span></div><p>Persib Bandung • Liga Indonesia • Sepak Bola Dunia</p><input id="search" class="search" placeholder="Cari berita Persib dan sepak bola..." aria-label="Cari berita"></div></header>
+<nav id="tabs"><button class="active" data-view="home">Beranda</button><button data-view="persib">Persib</button><button data-view="news">Liga Indonesia</button><button data-view="schedule">Jadwal</button><button data-view="standings">Klasemen</button><button data-view="english">Liga Inggris</button></nav>
+<main id="app"><section class="hero"><div class="eyebrow">PORTAL SEPAK BOLA</div><h1>Kabar Maung Bandung, dalam satu tempat.</h1><p>Berita Persib dan sepak bola Indonesia langsung dari Zona Sepak Bola.</p></section><div id="status" class="status">Menghubungkan ke blog Zona Sepak Bola...</div><div class="ad">RUANG IKLAN GOOGLE <small>Slot siap dipasang setelah akun dan unit iklan web disiapkan.</small></div><div class="sectionhead"><h2 id="listTitle">Berita Persib terbaru</h2><span class="sub" id="count"></span></div><div id="feature"></div><section class="grid" id="cards"></section></main>
+<div class="tabsbottom"><button class="active" data-view="home"><span>⌂</span>Beranda</button><button data-view="persib"><span>⚽</span>Persib</button><button data-view="schedule"><span>▦</span>Jadwal</button><button data-view="standings"><span>🏆</span>Klasemen</button></div>
+<footer>Zona Sepak Bola • <a href="https://www.zonasepakbola.online/" target="_blank" rel="noopener">Blog utama</a><br>Berita bersumber dari feed Blogger milik Zona Sepak Bola.</footer>
 <script>
-const FEED_URL='https://www.zonasepakbola.online/feeds/posts/default';
-let posts=[],activeCategory='Semua',query='',currentPost=null;
-const cards=document.getElementById('cards'),statusBox=document.getElementById('status'),app=document.getElementById('app');
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function textOf(v){return v&&v.$t?v.$t:'';}
-function getLink(entry){const links=entry.link||[];const x=links.find(l=>l.rel==='alternate'&&l.type==='text/html')||links.find(l=>l.rel==='alternate');return x?x.href:'#';}
-function getImage(entry){
- const media=entry['media$thumbnail'];if(media&&media.url)return media.url.replace(/\/s72-c\//,'/s640/');
- const html=textOf(entry.content)||textOf(entry.summary);
- const m=html.match(/<img[^>]+src=["']([^"']+)/i);return m?m[1]:'';
-}
-function categoryOf(entry){
- const terms=(entry.category||[]).map(c=>(c.term||'').toLowerCase());
- if(terms.some(t=>t.includes('persib')))return 'Persib';
- if(terms.some(t=>t.includes('liga indonesia')||t.includes('liga 1')||t.includes('bri super league')))return 'Liga Indonesia';
- if(terms.some(t=>t.includes('liga inggris')||t.includes('premier league')||t.includes('manchester')))return 'Liga Inggris';
- return 'Lainnya';
-}
-function dateOf(entry){const d=new Date(textOf(entry.published));if(Number.isNaN(d.getTime()))return '';return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(d);}
-function parseEntry(e){return {title:textOf(e.title)||'Tanpa judul',html:textOf(e.content)||textOf(e.summary),summary:textOf(e.summary),url:getLink(e),image:getImage(e),category:categoryOf(e),date:dateOf(e),published:textOf(e.published)};}
-function jsonpLoad(){
- return new Promise((resolve,reject)=>{
-  const callback='zonaFeedCallback';
-  const old=document.getElementById('blogger-json-feed');if(old)old.remove();
-  const timer=setTimeout(()=>{cleanup();reject(new Error('Waktu tunggu habis. Coba muat ulang.'));},18000);
-  function cleanup(){clearTimeout(timer);delete window[callback];}
-  window[callback]=data=>{cleanup();resolve(data);};
-  const script=document.createElement('script');script.id='blogger-json-feed';
-  script.onerror=()=>{cleanup();reject(new Error('Feed tidak bisa diambil. Periksa koneksi atau pengaturan feed Blogger.'));};
-  script.src=FEED_URL+'?alt=json-in-script&callback='+callback+'&max-results=40';
-  document.body.appendChild(script);
- });
-}
-async function loadFeed(){
- statusBox.className='status';statusBox.textContent='Mengambil berita dari Blogger...';
- try{
-  const data=await jsonpLoad();
-  const entries=data&&data.feed&&data.feed.entry?data.feed.entry:[];
-  posts=entries.map(parseEntry);
-  if(!posts.length)throw new Error('Feed terbuka, tetapi belum ada artikel publik yang ditemukan.');
-  statusBox.className='status ok';statusBox.textContent='Terhubung! '+posts.length+' artikel berhasil dimuat dari Zona Sepak Bola.';
-  render();
- }catch(err){
-  statusBox.className='status err';statusBox.textContent=err.message+' Kamu masih bisa membuka blog utama melalui tautan di bagian bawah.';
-  cards.innerHTML='<div class="empty">Berita belum dapat dimuat. Tekan tombol Muat ulang atau kunjungi blog utama.</div>';
-  const reload=document.createElement('button');reload.className='back';reload.textContent='Muat ulang berita';reload.onclick=loadFeed;cards.appendChild(reload);
- }
-}
-function render(){
- const filtered=posts.filter(p=>(activeCategory==='Semua'||p.category===activeCategory)&&(p.title+' '+p.summary+' '+p.category).toLowerCase().includes(query));
- document.getElementById('listTitle').textContent=activeCategory==='Semua'?'Berita terbaru':activeCategory;
- document.getElementById('count').textContent=filtered.length+' artikel';
- cards.innerHTML='';
- if(!filtered.length){cards.innerHTML='<div class="empty">Belum ada artikel untuk kategori atau pencarian ini.</div>';return;}
- filtered.forEach((p,i)=>{
-  const el=document.createElement('article');el.className='card';el.tabIndex=0;
-  const thumb=p.image?'<img loading="lazy" src="'+esc(p.image)+'" alt="">':'⚽';
-  el.innerHTML='<div class="thumb">'+thumb+'</div><div class="cardbody"><div class="cat">'+esc(p.category)+'</div><h3>'+esc(p.title)+'</h3><div class="meta">'+esc(p.date)+'</div></div>';
-  el.onclick=()=>openPost(p);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPost(p);}};
-  cards.appendChild(el);
- });
-}
-function openPost(p){
- currentPost=p;
- app.innerHTML='<div class="detail"><button class="back" id="back">← Kembali ke berita</button><div class="cat" style="margin-top:15px">'+esc(p.category)+'</div><h1>'+esc(p.title)+'</h1><div class="meta">'+esc(p.date)+'</div>'+(p.image?'<img class="cover" src="'+esc(p.image)+'" alt="">':'')+'<div class="article-content" id="articleContent"></div><p><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Buka artikel asli di Zona Sepak Bola ↗</a></p></div>';
- // Parse Blogger HTML in an isolated document, then insert the article markup.
- const parsed=new DOMParser().parseFromString(p.html,'text/html');
- parsed.querySelectorAll('script,style,iframe,object,embed').forEach(n=>n.remove());
- parsed.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{if(/^on/i.test(a.name))n.removeAttribute(a.name);});});
- document.getElementById('articleContent').innerHTML=parsed.body.innerHTML;
- document.getElementById('back').onclick=()=>{app.innerHTML=homeMarkup;bindHome();render();window.scrollTo(0,0);};
- window.scrollTo(0,0);
-}
-const homeMarkup=app.innerHTML;
-function bindHome(){document.getElementById('search').value=query;}
-document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.cat;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));render();}));
-document.getElementById('search').addEventListener('input',e=>{query=e.target.value.toLowerCase();render();});
-loadFeed();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+const FEED_URL='https://www.zonasepakbola.online/feeds/posts/default';let posts=[],view='home',query='',lastTitles=new Set(),poller=null;
+const app=document.getElementById('app'),cardsId='cards';function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function tx(v){return v&&v.$t?v.$t:'';}function links(e){return e.link||[]}function urlOf(e){let x=links(e).find(a=>a.rel==='alternate'&&a.type==='text/html')||links(e).find(a=>a.rel==='alternate');return x?x.href:'#'}function imageOf(e){let m=e['media$thumbnail'];if(m&&m.url)return m.url.replace(/\/s72-c\//,'/s640/');let h=tx(e.content)||tx(e.summary),x=h.match(/<img[^>]+src=["']([^"']+)/i);return x?x[1]:''}function catOf(e){let t=(e.category||[]).map(x=>(x.term||'').toLowerCase());if(t.some(x=>x.includes('persib')))return'Persib';if(t.some(x=>x.includes('liga indonesia')||x.includes('liga 1')||x.includes('bri super league')))return'Liga Indonesia';if(t.some(x=>x.includes('liga inggris')||x.includes('premier league')||x.includes('manchester')))return'Liga Inggris';return'Lainnya'}function dateOf(e){let d=new Date(tx(e.published));return isNaN(d)?'':new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(d)}function parse(e){return{title:tx(e.title)||'Tanpa judul',html:tx(e.content)||tx(e.summary),summary:tx(e.summary),url:urlOf(e),image:imageOf(e),category:catOf(e),date:dateOf(e),published:tx(e.published)}}
+function jsonp(){return new Promise((resolve,reject)=>{let cb='zonaV2Feed';let old=document.getElementById('feedjs');if(old)old.remove();let timer=setTimeout(()=>{clean();reject(Error('Waktu koneksi feed habis.'))},18000);function clean(){clearTimeout(timer);delete window[cb]}window[cb]=d=>{clean();resolve(d)};let s=document.createElement('script');s.id='feedjs';s.onerror=()=>{clean();reject(Error('Feed Blogger tidak dapat diakses.'))};s.src=FEED_URL+'?alt=json-in-script&callback='+cb+'&max-results=50';document.body.appendChild(s)})}
+async function load(silent=false){let st=document.getElementById('status');if(st&&!silent){st.className='status';st.textContent='Memuat berita terbaru...'}try{let d=await jsonp(),entries=d?.feed?.entry||[],fresh=entries.map(parse);if(!fresh.length)throw Error('Belum ada artikel publik di feed.');let newOnes=fresh.filter(p=>lastTitles.size&&!lastTitles.has(p.title));posts=fresh;lastTitles=new Set(fresh.map(p=>p.title));if(st){st.className='status ok';st.textContent='Terhubung! '+posts.length+' artikel dimuat dari Zona Sepak Bola.'}render();if(newOnes.length&&Notification.permission==='granted'){new Notification('Berita baru Zona Sepak Bola',{body:newOnes[0].title,icon:'icon.svg'})}}catch(e){if(st){st.className='status err';st.textContent=e.message+' Periksa koneksi internet lalu muat ulang.'}if(!posts.length)render()}}
+function showShell(title,body){app.innerHTML='<div class="sectionhead"><h2>'+title+'</h2></div>'+body+'<div class="ad">RUANG IKLAN GOOGLE <small>Penempatan iklan web tersedia setelah konfigurasi AdSense.</small></div>'}function render(){let list=posts.filter(p=>((view==='home'||view==='persib')?p.category==='Persib':view==='news'?p.category==='Liga Indonesia':view==='english'?p.category==='Liga Inggris':true)&&(`${p.title} ${p.summary}`).toLowerCase().includes(query));if(view==='schedule'){showShell('Jadwal pertandingan','<div class="panel"><h3>Jadwal Persib & Liga Indonesia</h3><p>Feed Blogger kamu belum menyediakan data jadwal pertandingan terstruktur. Agar tidak menampilkan jadwal atau jam kick-off yang keliru, bagian ini menunggu sumber jadwal resmi/API.</p><p>Untuk sementara, jadwal dapat ditambahkan lewat artikel Blogger berlabel Jadwal.</p><a href="https://www.google.com/search?q=jadwal+Persib+Bandung+terbaru" target="_blank" rel="noopener">Cari jadwal Persib terbaru ↗</a></div>');return}if(view==='standings'){showShell('Klasemen Liga Indonesia','<div class="panel"><h3>Klasemen sementara</h3><p>Belum ada data klasemen terstruktur di feed Blogger. Saya tidak akan mengisi angka atau posisi klub dengan data perkiraan.</p><p>Bagian ini siap dihubungkan ke sumber klasemen resmi setelah sumber datanya ditentukan.</p><a href="https://www.google.com/search?q=klasemen+Liga+Indonesia+terbaru" target="_blank" rel="noopener">Lihat klasemen terbaru ↗</a></div>');return}let title=view==='persib'?'Berita Persib Bandung':view==='news'?'Liga Indonesia':view==='english'?'Liga Inggris':'Berita Persib terbaru';let feature=document.getElementById('feature');if(!feature)return;document.getElementById('listTitle').textContent=title;document.getElementById('count').textContent=list.length+' artikel';feature.innerHTML='';if(list.length){let p=list[0];feature.innerHTML='<article class="feature" id="featured">'+(p.image?'<img src="'+esc(p.image)+'" alt="">':'<div class="thumb">⚽</div>')+'<div class="fbody"><div class="cat">BERITA UTAMA • '+esc(p.category)+'</div><h3>'+esc(p.title)+'</h3><div class="meta">'+esc(p.date)+'</div></div></article>';document.getElementById('featured').onclick=()=>openPost(p)}let cards=document.getElementById(cardsId);cards.innerHTML='';list.slice(1).forEach(p=>{let el=document.createElement('article');el.className='card';el.innerHTML='<div class="thumb">'+(p.image?'<img loading="lazy" src="'+esc(p.image)+'" alt="">':'⚽')+'</div><div class="cardbody"><div class="cat">'+esc(p.category)+'</div><h3>'+esc(p.title)+'</h3><div class="meta">'+esc(p.date)+'</div></div>';el.onclick=()=>openPost(p);cards.appendChild(el)});if(!list.length)cards.innerHTML='<div class="empty">Belum ada artikel pada kategori ini.</div>'}
+function openPost(p){app.innerHTML='<div class="detail"><button class="back" id="back">← Kembali</button><div class="cat" style="margin-top:14px">'+esc(p.category)+'</div><h1>'+esc(p.title)+'</h1><div class="meta">'+esc(p.date)+'</div>'+(p.image?'<img class="cover" src="'+esc(p.image)+'" alt="">':'')+'<div class="article-content" id="article"></div><p><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Buka artikel asli ↗</a></p></div>';let doc=new DOMParser().parseFromString(p.html,'text/html');doc.querySelectorAll('script,style,iframe,object,embed').forEach(n=>n.remove());doc.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name))n.removeAttribute(a.name)}));document.getElementById('article').innerHTML=doc.body.innerHTML;document.getElementById('back').onclick=()=>{home();window.scrollTo(0,0)};window.scrollTo(0,0)}
+function home(){app.innerHTML='<section class="hero"><div class="eyebrow">PORTAL SEPAK BOLA</div><h1>Kabar Maung Bandung, dalam satu tempat.</h1><p>Berita Persib dan sepak bola Indonesia langsung dari Zona Sepak Bola.</p></section><div id="status" class="status">Memuat...</div><div class="ad">RUANG IKLAN GOOGLE <small>Slot siap dipasang setelah akun dan unit iklan web disiapkan.</small></div><div class="sectionhead"><h2 id="listTitle">Berita Persib terbaru</h2><span class="sub" id="count"></span></div><div id="feature"></div><section class="grid" id="cards"></section>';render()}
+function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='schedule'||v==='standings')render();else home();window.scrollTo(0,0)}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));document.getElementById('search').addEventListener('input',e=>{query=e.target.value.toLowerCase();if(view==='schedule'||view==='standings')return;render()});
+async function enableNotices(){if(!('Notification'in window)){alert('Notifikasi tidak didukung browser ini.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifikasi diizinkan. Aplikasi akan memeriksa berita baru selama halaman terbuka.':'Izin notifikasi belum diberikan.');}
+// The browser checks the Blogger feed while the app is open; this is not a server push service.
+if('Notification'in window){let n=document.createElement('button');n.className='action';n.textContent='Aktifkan notifikasi berita';n.style.margin='12px 0';n.onclick=enableNotices;document.querySelector('main').appendChild(n)}
+load();poller=setInterval(()=>load(true),5*60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
