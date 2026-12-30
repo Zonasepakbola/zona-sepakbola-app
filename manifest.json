@@ -1,0 +1,18 @@
+{
+  "name": "Zona Sepak Bola",
+  "short_name": "Zona Bola",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102d55",
+  "description": "Berita Persib Bandung, Liga Indonesia, Liga Inggris, dan sepak bola dunia.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
